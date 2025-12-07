@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script type='text/javascript' src='https://ppl-ai-code-interpreter-files.s3.amazonaws.com/L5Dglzk7sNKhTrlSMxBKoF9lQyFV7szWQhiQovfZT2bUh9wTgKc9WKtXC7caxIZYJjazr0LUrue3hwa1MORBFPfb7H2510RV4Tsjo6nPBTAQTV_1_iA-PeZ_bWwpeqiLLv_p7rXzghBk6G01bRphcy2X0iY5QYrIXZR5xqRl1BE='></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOTAL90 - Professional Football Gear</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      background: #09090b;
+      color: white;
+      font-family: 'Oswald', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* SCANLINES */
+    .scanline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.05) 50%);
+      background-size: 100% 3px;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.3;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 50;
+      background: rgba(9, 9, 11, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 1rem 0;
+    }
+
+    .navbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 5rem;
+    }
+
+    .brand {
+      font-size: 1.875rem;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-menu {
+      display: none;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .nav-menu {
+        display: flex;
+        gap: 2rem;
+        font-size: 0.875rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+    }
+
+    .nav-link {
+      color: white;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: #ccff00;
+    }
+
+    .cart-btn {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      width: 2rem;
+      height: 2rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s;
+    }
+
+    .cart-btn:hover {
+      color: #ccff00;
+    }
+
+    .cart-icon {
+      width: 100%;
+      height: 100%;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -0.5rem;
+      right: -0.5rem;
+      background: #ccff00;
+      color: black;
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 50%;
+      font-size: 0.625rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+    }
+
+    /* HERO */
+    .hero {
+      padding-top: 8rem;
+      padding-bottom: 5rem;
+      background: linear-gradient(135deg, #09090b 0%, #0f0f11 100%);
+      background-image: 
+        linear-gradient(rgba(204, 255, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(204, 255, 0, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      margin-bottom: 3rem;
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .headline {
+      font-size: 3rem;
+      line-height: 0.85;
+      font-weight: 900;
+      font-style: italic;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 768px) {
+      .headline {
+        font-size: 4rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .headline {
+        font-size: 5rem;
+      }
+    }
+
+    .fade-text {
+      background: linear-gradient(to right, white 0%, #999 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .neon, .neon-text {
+      color: #ccff00;
+      text-shadow: 0 0 15px rgba(204, 255, 0, 0.3);
+    }
+
+    .subheading {
+      font-size: 1.125rem;
+      color: #999;
+      max-width: 28rem;
+      margin-bottom: 2rem;
+      font-family: 'Courier New', monospace;
+      border-left: 2px solid #ccff00;
+      padding-left: 1rem;
+      line-height: 1.5;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* BUTTONS */
+    .btn {
+      font-weight: 900;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.0625rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: all 0.2s;
+      padding: 0.9375rem 2.5rem;
+      background: #ccff00;
+      color: black;
+      font-family: inherit;
+      clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 white;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #ccff00;
+      color: #ccff00;
+    }
+
+    .btn-outline:hover {
+      background: #ccff00;
+      color: black;
+    }
+
+    /* 3D CARD */
+    .card-wrapper {
+      perspective: 1200px;
+    }
+
+    .card-3d {
+      position: relative;
+      width: 280px;
+      height: 400px;
+      margin: 0 auto;
+      background: #111;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease-out;
+    }
+
+    .card-face {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .card-label {
+      font-size: 0.5625rem;
+      font-weight: 700;
+      letter-spacing: 0.125em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      background: rgba(0, 0, 0, 0.5);
+      width: fit-content;
+    }
+
+    .card-price {
+      color: #ccff00;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+      font-size: 1.125rem;
+    }
+
+    .card-icon {
+      width: 140px;
+      height: 140px;
+      color: #e5e5e5;
+      transition: color 0.3s;
+      margin: 1rem auto;
+    }
+
+    .card-3d:hover .card-icon {
+      color: #ccff00;
+    }
+
+    .card-title {
+      font-size: 1.875rem;
+      font-weight: 900;
+      font-style: italic;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .card-detail {
+      font-size: 0.625rem;
+      color: #999;
+      font-family: 'Courier New', monospace;
+    }
+
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1), transparent 70%);
+      opacity: 0;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      border-radius: 1.5rem;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 6rem 1.5rem;
+      background: #0e0e0e;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .section.dark {
+      background: #000;
+    }
+
+    .section-header {
+      max-width: 1280px;
+      margin: 0 auto 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 1.5rem;
+    }
+
+    .section-tag {
+      color: #ccff00;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 4rem;
+      line-height: 1;
+      font-weight: 900;
+      font-style: italic;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    @media (max-width: 640px) {
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+
+    /* PRODUCTS GRID */
+    .products-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      padding: 0 1.5rem;
+    }
+
+    .product-card {
+      background: #151515;
+      border: 1px solid rgba(204, 255, 0, 0.2);
+      border-radius: 0.5rem;
+      overflow: hidden;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      border-color: #ccff00;
+      transform: translateY(-1rem);
+      box-shadow: 0 10px 30px rgba(204, 255, 0, 0.1);
+    }
+
+    .product-img {
+      height: 200px;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-img svg {
+      width: 80px;
+      height: 80px;
+      color: #666;
+    }
+
+    .product-info {
+      padding: 1rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-name {
+      font-size: 1.125rem;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .product-type {
+      font-size: 0.625rem;
+      color: #666;
+      font-family: 'Courier New', monospace;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .product-price {
+      color: #ccff00;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+      font-size: 1.125rem;
+    }
+
+    .btn-buy {
+      background: #ccff00;
+      color: black;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-buy:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 2px 2px 0 white;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #000;
+      padding: 3rem 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      color: #666;
+      font-size: 0.875rem;
+    }
+
+    /* PULSE */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="scanline"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">TOTAL<span class="neon">90</span></div>
+      <div class="nav-menu">
+        <a href="#essentials" class="nav-link">Essentials</a>
+        <a href="#tech" class="nav-link">Tech</a>
+        <a href="#wellness" class="nav-link">Wellness</a>
+      </div>
+      <button class="cart-btn" onclick="alert('Checkout on your Shopify store')">
+        <svg class="cart-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+        </svg>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.75rem; border: 1px solid rgba(204, 255, 0, 0.3); background: rgba(204, 255, 0, 0.1); border-radius: 0.25rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1.5rem; color: #ccff00;">
+          <span style="width: 0.5rem; height: 0.5rem; background: #ccff00; border-radius: 50%; display: inline-block;" class="pulse"></span>
+          Season 2025 Live
+        </div>
+        <h1 class="headline">
+          TRAIN.<br>
+          <span class="fade-text">PLAY.</span><br>
+          <span class="neon-text">CONQUER.</span>
+        </h1>
+        <p class="subheading">Professional grade equipment for the modern playmaker. Grip socks, impact protection, and data-driven training gear.</p>
+        <div class="btn-group">
+          <a href="#essentials" class="btn">Shop Now</a>
+          <a href="#wellness" class="btn btn-outline">Recovery</a>
+        </div>
+      </div>
+      <div class="card-wrapper">
+        <div class="card-3d" id="main-card">
+          <div class="card-face">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <span class="card-label">Pro Elite Series</span>
+              <span class="card-price">£14.99</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: center; flex: 1;">
+              <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 13c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm6 0c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm-6 0c-.29 0-.58.02-.88.07 1.5 1.08 2.88 2.26 2.88 3.43V19H2v-2.5C2 16.17 3.67 15 8 15z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="card-title">T90 Velocity</h3>
+              <p class="card-detail">White / Volt / Black</p>
+            </div>
+          </div>
+          <div class="card-glare"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESSENTIALS -->
+  <section id="essentials" class="section">
+    <div class="section-header">
+      <p class="section-tag">01 // ESSENTIALS</p>
+      <h2 class="section-title">The Locker <span class="neon">Room</span></h2>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/></svg></div>
+        <div class="product-info">
+          <h3 class="product-name">Velocity Grip</h3>
+          <p class="product-type">3-Pack Bundle</p>
+          <div class="product-footer">
+            <span class="product-price">£14.99</span>
+            <button class="btn-buy" onclick="window.open('https://your-shopify-store.myshopify.com/products/velocity-grip', '_blank')">Buy</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/></svg></div>
+        <div class="product-info">
+          <h3 class="product-name">Pro Socks</h3>
+          <p class="product-type">Premium Pack</p>
+          <div class="product-footer">
+            <span class="product-price">£19.99</span>
+            <button class="btn-buy" onclick="window.open('https://your-shopify-store.myshopify.com/products/pro-socks', '_blank')">Buy</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/></svg></div>
+        <div class="product-info">
+          <h3 class="product-name">Impact Guard</h3>
+          <p class="product-type">Protective Gear</p>
+          <div class="product-footer">
+            <span class="product-price">£24.99</span>
+            <button class="btn-buy" onclick="window.open('https://your-shopify-store.myshopify.com/products/impact-guard', '_blank')">Buy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH -->
+  <section id="tech" class="section dark">
+    <div class="section-header">
+      <p class="section-tag">02 // TECHNOLOGY</p>
+      <h2 class="section-title">Advanced <span class="neon">Tech</span></h2>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+        <div class="product-info">
+          <h3 class="product-name">Smart Tracker</h3>
+          <p class="product-type">Performance Data</p>
+          <div class="product-footer">
+            <span class="product-price">£49.99</span>
+            <button class="btn-buy" onclick="window.open('https://your-shopify-store.myshopify.com/products/smart-tracker', '_blank')">Buy</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
+        <div class="product-info">
+          <h3 class="product-name">Biometric Shirt</h3>
+          <p class="product-type">Real-time Monitoring</p>
+          <div class="product-footer">
+            <span class="product-price">£79.99</span>
+            <button class="btn-buy" onclick="window.open('https://your-shopify-store.myshopify.com/products/biometric-shirt', '_blank')">Buy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WELLNESS -->
+  <section id="wellness" class="section">
+    <div class="section-header">
+      <p class="section-tag">03 // WELLNESS</p>
+      <h2 class="section-title">Recovery <span class="neon">Zone</span></h2>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+        <div class="product-info">
+          <h3 class="product-name">Recovery Kit</h3>
+          <p class="product-type">Complete Wellness</p>
+          <div class="product-footer">
+            <span class="product-price">£34.99</span>
+            <button class="btn-buy" onclick="window.open('https://your-shopify-store.myshopify.com/products/recovery-kit', '_blank')">Buy</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+        <div class="product-info">
+          <h3 class="product-name">Compression Sleeves</h3>
+          <p class="product-type">Joint Support</p>
+          <div class="product-footer">
+            <span class="product-price">£22.99</span>
+            <button class="btn-buy" onclick="window.open('https://your-shopify-store.myshopify.com/products/compression-sleeves', '_blank')">Buy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2025 TOTAL90. All rights reserved. Professional football gear for champions.</p>
+  </footer>
+
+  <script>
+    // 3D CARD TILT
+    const card = document.getElementById('main-card');
+    if(card) {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const xPct = x / rect.width;
+        const yPct = y / rect.height;
+        const xRot = (yPct - 0.5) * 20 * -1;
+        const yRot = (xPct - 0.5) * 20;
+        
+        card.style.transform = `rotateX(${xRot}deg) rotateY(${yRot}deg)`;
+        
+        const glare = card.querySelector('.card-glare');
+        if(glare) {
+          glare.style.opacity = '1';
+          glare.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255,255,255,0.2), transparent 60%)`;
+        }
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        const glare = card.querySelector('.card-glare');
+        if(glare) glare.style.opacity = '0';
+      });
+    }
+  </script>
+</body>
+</html>
